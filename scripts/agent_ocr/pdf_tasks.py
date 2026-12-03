@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import pymupdf as pdf
 from PIL import Image
 
-from review import check_source, font_file, from_coco, read_image, read_page, regions
+from review import check_source, font_file, from_coco, read_image, read_page, regions, require_page_review
 
 
 def raster(args):
@@ -68,6 +68,10 @@ def export(args):
         for i, entry in enumerate(args.pages):
             if entry == "-":
                 continue
+            if args.require_review:
+                record = require_page_review(entry)
+                for issue in record["unresolved"]:
+                    print(f"Page {i+1}, unresolved: {issue}")
             data = read_page(entry)
             if images:
                 pixels = read_image(images[i])
@@ -113,6 +117,7 @@ def main():
     write.add_argument("--pages", nargs="+", required=True)
     write.add_argument("--output", type=Path, required=True)
     write.add_argument("--font")
+    write.add_argument("--require-review", action="store_true", help="Require recorded checks for every OCR page revision")
     write.add_argument("--dpi", type=int, default=200, help="DPI used to rasterize the source PDF")
     write.add_argument("--overlay-existing-text", type=int, nargs="+", default=[], metavar="PAGE",
                        help="Allow adding OCR to these one-based PDF pages with existing text")

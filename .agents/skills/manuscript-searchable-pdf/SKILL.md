@@ -17,6 +17,8 @@ Keep each numbered PNG paired with its source page and latest Page JSON. The ras
 
 ## Export the text layer
 
+For a PDF requested with visual review, add `--require-review`. The exporter checks the recorded detection, order and transcription observations against each exact OCR revision. Use [manuscript](../manuscript/SKILL.md) to complete missing reviews before export.
+
 ```sh
 env/bin/python scripts/agent_ocr/pdf_tasks.py export --source "SOURCE.pdf" --pages "PAGE1.json" "PAGE2.json" --output ocr-results/JOB/result.pdf
 ```
