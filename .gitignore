@@ -102,3 +102,6 @@ debug/
 # Sphinx build artifacts
 docs/sphinx/_build/
 docs/sphinx/_site/
+
+# Repository OCR skill output
+/ocr-results/
